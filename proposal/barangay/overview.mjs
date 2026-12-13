@@ -49,6 +49,12 @@ const PILLARS = [
     title: 'Nothing here is readable outside',
     body: 'The blotter and the household register reach the barangay’s own console and nowhere else — not the municipality, not another barangay, not any resident, and not the barangay’s own councillors.',
   },
+  {
+    icon: 'message-square-warning',
+    title: 'And a resident can report a problem, with proof',
+    body: 'Uncollected rubbish, a light out, a flooded path — or a neighbour, by name. Up to 1,500 characters and a photograph or a clip of up to five minutes, worked by the captain and the clerk, with a history the resident can follow and a reply in the barangay’s own words. It is the one thing here that runs from the resident to the hall rather than the other way.',
+    wide: true,
+  },
 ]
 
 const tone = {
@@ -106,6 +112,8 @@ function limitsPage() {
       'It carries a genuine code and the data is genuine, so the check answers honestly. Nothing printed can do better. What the system adds is a count of how often a document has been checked, which is the only trace a circulating copy leaves.'],
     ['file-question', 'Nothing checks what a certificate attests',
       'A clearance saying the holder has no pending case says so because the office releasing it says so. The blotter names its parties as free text precisely so that it is not a lookup, so there is nothing to cross-check against — and the console says this where the officer presses release.'],
+    ['bell-off', 'A complaint reaches the barangay and nobody else',
+      'Nothing is dispatched by it, and nobody named in one is told — there is no respondent field at all, deliberately, so the table can never be asked what a named resident stands accused of. The only notification a complaint produces goes to the resident who wrote it, about their own complaint.'],
     ['scale', 'The blotter records the process, it does not conduct it',
       'There is no Pangkat ng Tagapagkasundo, no prescribed KP form and no Certificate to File Action. Those are paper instruments with legal effect; an app that printed one would be claiming a standing it does not have.'],
   ]
@@ -195,6 +203,7 @@ h1,h2,h3,h4,.disp{font-family:'JakartaP','InterP',sans-serif}
 
 .pillars{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
 .pillar{border:1px solid var(--line);border-radius:10px;padding:11px 13px;background:#fbfcfe}
+.pillar.wide{grid-column:1/-1}
 .pillar .ph{display:flex;align-items:center;gap:7px;color:var(--green)}
 .pillar h4{font-size:9.8pt;font-weight:700;color:var(--navy950)}
 .pillar p{font-size:8.5pt;color:#44506a;margin-top:5px;line-height:1.5}
@@ -252,7 +261,7 @@ ul.controls li:nth-child(even){background:#fafbfd}
   </div>
 
   <div class="pillars">
-    ${PILLARS.map((p) => `<div class="pillar"><div class="ph">${icon(p.icon, { size: 17 })}<h4>${esc(p.title)}</h4></div><p>${p.body}</p></div>`).join('')}
+    ${PILLARS.map((p) => `<div class="pillar${p.wide ? ' wide' : ''}"><div class="ph">${icon(p.icon, { size: 17 })}<h4>${esc(p.title)}</h4></div><p>${p.body}</p></div>`).join('')}
   </div>
 
   <div class="toc">
@@ -276,7 +285,7 @@ ${limitsPage()}
 /** Every icon this document draws, so they can all be loaded before rendering. */
 export function iconNames() {
   const names = ['philippine-peso', 'pen-line', 'mail', 'scan-line', 'file-question', 'scale',
-    'file-text', 'landmark', 'users', 'image-up', 'phone']
+    'bell-off', 'file-text', 'landmark', 'users', 'image-up', 'phone']
   for (const p of PORTALS) for (const g of p.groups) for (const i of g.items) names.push(i.icon)
   for (const p of PILLARS) names.push(p.icon)
   return names.filter(Boolean)

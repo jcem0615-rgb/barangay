@@ -43,14 +43,31 @@ export const PORTALS = [
       },
       {
         name: 'The barangay hub',
-        note: 'The notice board sits above the certificates: what the barangay is telling you comes before what you can ask it for.',
+        note: 'One door, in the order a resident meets it: what the barangay is telling you, then what you can tell it, then what you can ask it for.',
         items: [
           { icon: 'megaphone', label: 'Notices', what: 'The board outside the hall, on the phone. Urgent ones carry a word and an icon in amber — never colour alone.' },
+          { icon: 'message-square-warning', label: 'Report a problem', what: 'Rubbish, a light out, a flooded path — or a neighbour. It sits above the catalogue because it runs the other way: this is the resident telling the barangay rather than asking it for a document.' },
           { icon: 'chevron-right', label: 'Request a certificate', what: 'One purpose field, because that is what a barangay certificate actually asks for.' },
           { icon: 'file-clock', label: 'My barangay requests', what: 'Everything asked for, with where each one has got to.' },
           { icon: 'clock', label: 'Valid until', what: 'Stamped when the barangay marks it ready, so the app says what the paper says. A lapsed one says so in words and asks for a fresh one.' },
           { icon: 'building', label: 'The hall', what: 'Address, hours, the captain, the secretary and a number to ring — repeated on the "ready" row, so nobody travels to a closed hall.' },
           { icon: 'download', label: 'Download certificate', what: 'Available once released — the barangay takes its fee at the hall on collection.' },
+        ],
+      },
+      {
+        name: 'Complaining to the barangay',
+        note: 'The barangay had two books and neither ran in this direction. The blotter starts at the counter and the notice board runs outwards; this is a resident saying something is wrong, with a photograph of it, without walking to the hall.',
+        items: [
+          { icon: 'tag', label: 'What is this about?', what: 'Ten categories — rubbish, road, water, drainage, street lighting, noise, stray animals, a neighbour, peace and order, or something else.' },
+          { icon: 'square-pen', label: 'What is wrong?', what: 'Up to 1,500 characters, and deliberately universal: a resident may name a person if they have to. The browser counts down, the API refuses more, and the column itself will not hold more.' },
+          { icon: 'map-pin', label: 'Whereabouts (optional)', what: '“The corner by the chapel.” Free text, because a barangay knows its own landmarks better than a map does.' },
+          { icon: 'camera', label: 'Take photo', what: 'The phone’s own camera, which focuses and uses the flash — so the captain gets a picture that can actually be read.' },
+          { icon: 'video', label: 'Record video', what: 'Up to five minutes. Streamed to disk rather than held in memory, so one upload cannot take the server down, and capped where a phone on mobile data can actually finish it.' },
+          { icon: 'paperclip', label: 'Choose a file', what: 'A photo or clip already on the phone. The type is decided by the file’s own leading bytes, never its name, and photographs are virus-scanned.' },
+          { icon: 'alert-triangle', label: 'This is not an emergency line', what: 'Said on the form and again on the confirmation. Somebody in danger should be ringing the hotlines, and nobody is dispatched by this.' },
+          { icon: 'file-clock', label: 'My complaints', what: 'Every one sent, with its reference and where it has got to: sent, seen by the barangay, being worked on, resolved, closed.' },
+          { icon: 'message-square-plus', label: 'What the barangay said', what: 'The reply, as the barangay wrote it. A complaint is the resident’s own words, so reading it back to its author discloses nothing — which is exactly why the blotter has no resident screen and this does.' },
+          { icon: 'history', label: 'What has been done', what: 'One row per move, written in the same transaction as the move, starting with the filing itself. “Who touched it last” is the wrong question a week later; what happened is a sequence.' },
         ],
       },
       {
@@ -75,9 +92,11 @@ export const PORTALS = [
           { icon: 'circle-help', label: 'Help & support', what: 'How to reach the barangay.' },
           { icon: 'languages', label: 'English / Filipino', what: 'Switches the whole app, including dates and durations.' },
           { icon: 'a-large-small', label: 'Text size', what: 'Normal, Large, Largest. Each option renders at the size it selects — which matters in a barangay with seniors in it.' },
+          { icon: 'moon', label: 'Appearance', what: 'Light, Dark, or whatever the phone is set to — which is the default, so a resident who has set their phone dark gets a dark app without asking twice.' },
           { icon: 'bell', label: 'Push notifications', what: 'Only rendered where push is actually configured — a toggle that cannot work is worse than none.' },
           { icon: 'share', label: 'Install the app', what: 'Never dismissed here, and confirms "Installed" once it is.' },
           { icon: 'log-out', label: 'Sign out', what: 'Clears the session on this device.' },
+          { icon: null, label: 'The build, at the foot of the screen', what: 'Version, commit and build date. It answers the one question a support call turns on — whether the app on this phone is the one that was last deployed — and it moves on every deploy whether anybody remembered to change it or not.' },
         ],
       },
       {
@@ -102,13 +121,14 @@ export const PORTALS = [
     groups: [
       {
         name: 'The tabs',
-        note: 'The first five are both roles’. The last three are the administrator’s: what the barangay charges, who works there, and what it has done.',
+        note: 'The first six are both roles’ — reading and recording is the clerk’s work. The last three are the administrator’s: what the barangay charges, who works there, and what it has done.',
         items: [
           { icon: 'inbox', label: 'Requests', what: 'The certificate queue: pending, processing, ready, released, rejected.' },
           { icon: 'megaphone', label: 'Notices', what: 'The board of notices residents see on their phones.' },
+          { icon: 'message-square-warning', label: 'Complaints', what: 'What residents have reported, with the photographs and clips they sent. Both roles read it; only the administrator moves one.' },
           { icon: 'book-text', label: 'Blotter', what: 'Katarungang Pambarangay: the book a dispute is written in, and the summons that call both sides.' },
           { icon: 'house', label: 'Households', what: 'The Record of Barangay Inhabitants — who lives where, and the counts the barangay plans from.' },
-          { icon: 'landmark', label: 'The hall', what: 'Captain, secretary, address, hours, phone, seal and the two signatures. Both roles read; only the administrator writes.' },
+          { icon: 'landmark', label: 'The hall', what: 'Captain, secretary, address, hours, phone, the barangay’s logo, its seal and the two signatures. Both roles read; only the administrator writes.' },
           { icon: 'badge-check', label: 'Summary', what: 'Administrator only. What the office issued and collected.' },
           { icon: 'philippine-peso', label: 'Certificates', what: 'Administrator only. What the barangay issues and what it charges for each.' },
           { icon: 'users', label: 'Officers', what: 'Administrator only. Issue the barangay’s own clerks and kagawads — but never another administrator.' },
@@ -136,6 +156,21 @@ export const PORTALS = [
           { icon: 'users', label: 'Reached N residents', what: 'The confirmation waits to be dismissed — the one screen stating the blast radius of what somebody just did should not vanish on a timer.' },
           { icon: 'square-pen', label: 'Edit', what: 'Allowed, and the board then says "edited". Urgency is not editable: the notification went or it did not.' },
           { icon: 'trash-2', label: 'Take down', what: 'Administrator only. Keeps the row in the archive — what the barangay said last month is a thing somebody asks about.' },
+        ],
+      },
+      {
+        name: 'The complaint book',
+        note: 'Both roles read, because nothing is looked at while the captain is away. Only the administrator moves one, because that is the message telling a resident their complaint is finished — and the clerk is told who does it rather than shown a button that answers 403.',
+        items: [
+          { icon: 'users', label: 'The figures', what: 'Total, still open, how many came with proof, how many resolved — computed on every read, because what a barangay is asked at an assembly is a count.' },
+          { icon: 'inbox', label: 'Queue', what: 'What is still to be worked on, which is a different list from what the barangay has done. Open complaints only.' },
+          { icon: 'list-checks', label: 'Records', what: 'The finished ones, kept apart from the queue, with their full history — the answer to “how long did we take” at an assembly.' },
+          { icon: 'play', label: 'Watch the proof', what: 'Photographs and clips play inside the console rather than downloading, and video is served in ranges — so a five-minute clip can be scrubbed to the ten seconds that matter.' },
+          { icon: 'phone', label: 'Ring the resident', what: 'Their number, where they gave one, as a real dialling link.' },
+          { icon: 'clock', label: 'Seen / Being worked on', what: 'Administrator only. Each move notifies the resident in the same transaction, so there is no state where the status changed and nobody was told.' },
+          { icon: 'check-circle-2', label: 'Resolved', what: 'Administrator only, and final. A recurrence is a new complaint with its own reference — which is also the honest record of it having happened twice.' },
+          { icon: 'x-circle', label: 'Closed', what: 'Administrator only, final, and it must say why. “Closed” with no reason is the row somebody reconstructs from memory a year later with the resident in front of them.' },
+          { icon: 'ban', label: 'Not the council’s', what: 'A kagawad cannot reach any of this. Handing seven elected politicians their constituents’ complaints about each other is the same political weapon the blotter is kept from them to avoid.' },
         ],
       },
       {
@@ -168,6 +203,7 @@ export const PORTALS = [
         note: 'The barangay issues its own clerks and councillors, because nobody else knows who holds a barangay office this term.',
         items: [
           { icon: 'square-pen', label: 'Correct the hall’s details', what: 'Captain, secretary, address, hours, phone, email — the facts that change at every barangay election, corrected here rather than by a developer.' },
+          { icon: 'image-up', label: 'Upload the barangay’s logo', what: 'The one mark here residents see: drawn faintly behind the dashboard and the digital ID, and on the bar at the top of the app. It is not printed on certificates, and it cannot change the icon of an app somebody has already installed — that is fixed at install and the console says so.' },
           { icon: 'image-up', label: 'Upload seal and signatures', what: 'The barangay’s seal and the two officials’ signatures, drawn onto every certificate from then on. There is no third slot.' },
           { icon: 'users', label: 'Issue an officer or kagawad', what: 'Starts with an unusable password; the holder chooses their own from an emailed link, and the screen says whether it actually sent.' },
           { icon: 'user-x', label: 'Revoke', what: 'Spends any outstanding invitation, because a live reset link is a way back in. The administrator’s own row is out of reach here, which is what stops a captain and a secretary revoking each other.' },
@@ -198,6 +234,7 @@ export const PORTALS = [
         items: [
           { icon: 'ban', label: 'No certificate queue', what: 'Individual residents and what they asked the barangay for.' },
           { icon: 'ban', label: 'No household names', what: 'The register as people rather than as counts.' },
+          { icon: 'ban', label: 'No complaints', what: 'What a resident reported about a neighbour is not council reading, for the same reason the blotter is not.' },
           { icon: 'ban', label: 'No blotter, entirely', what: 'Handing seven elected politicians a searchable book of accusations against their own constituents is a political weapon, and nothing about holding the office requires it.' },
           { icon: 'ban', label: 'No writes at all', what: 'A notice goes out over the barangay’s name, so posting stays with the captain and the clerk. A council seat is not a megaphone.' },
         ],
